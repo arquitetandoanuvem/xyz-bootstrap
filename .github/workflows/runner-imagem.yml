@@ -1,0 +1,80 @@
+name: runner-imagem
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - runner/**
+      - .github/workflows/runner-imagem.yml
+  schedule:
+    - cron: "0 9 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: runner-imagem
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-24.04
+    environment: release
+    permissions:
+      contents: read
+      id-token: write
+      packages: write
+    env:
+      ORIGEM: ghcr.io/${{ github.repository_owner }}/xyz-github-runner
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - id: tag
+        run: |
+          versao="$(sed -nE 's|^FROM ghcr.io/actions/actions-runner:([0-9.]+)@.*|\1|p' runner/Dockerfile)"
+          test -n "$versao"
+          echo "valor=${versao}-$(date -u +%Y%m%d)-${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
+
+      - env:
+          TAG: ${{ steps.tag.outputs.valor }}
+        run: docker build --pull -t "$ORIGEM:$TAG" runner
+
+      - uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          version: v0.77.0
+          image-ref: ${{ env.ORIGEM }}:${{ steps.tag.outputs.valor }}
+          severity: CRITICAL
+          ignore-unfixed: true
+          exit-code: "1"
+
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - env:
+          TAG: ${{ steps.tag.outputs.valor }}
+        run: docker push "$ORIGEM:$TAG"
+
+      - uses: azure/login@a641126d1b8aa4d1fa005f4f92df94a3a4c4c906 # v3.1.0
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID_IMAGENS }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+      - env:
+          ACR_CICD: ${{ secrets.ACR_CICD }}
+          TAG: ${{ steps.tag.outputs.valor }}
+          GH_USUARIO: ${{ github.actor }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          az acr import --name "$ACR_CICD" \
+            --source "$ORIGEM:$TAG" \
+            --image "xyz-github-runner:$TAG" \
+            --username "$GH_USUARIO" --password "$GH_TOKEN" \
+            --only-show-errors --output none
+          echo "runner_imagem_tag = \"$TAG\"" >> "$GITHUB_STEP_SUMMARY"

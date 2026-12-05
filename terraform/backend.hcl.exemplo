@@ -1,0 +1,5 @@
+resource_group_name  = "rg-xyz-plataforma-bootstrap-brs"
+storage_account_name = "stxyztfstatebrs000000"
+container_name       = "tfstate-bootstrap"
+key                  = "bootstrap.tfstate"
+use_azuread_auth     = true

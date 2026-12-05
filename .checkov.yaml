@@ -1,0 +1,6 @@
+framework:
+  - terraform
+  - github_actions
+  - dockerfile
+compact: true
+quiet: true
