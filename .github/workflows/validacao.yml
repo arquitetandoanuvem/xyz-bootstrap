@@ -95,9 +95,11 @@ jobs:
         with:
           persist-credentials: false
 
-      - run: shellcheck scripts/criar-repositorios.sh scripts/testes/*.sh
+      - run: shellcheck scripts/*.sh scripts/testes/*.sh
 
       - run: bash scripts/testes/criar-repositorios.test.sh
+
+      - run: bash scripts/testes/gerar-github-tfvars.test.sh
 
   segredos:
     runs-on: ubuntu-24.04

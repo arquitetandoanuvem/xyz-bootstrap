@@ -2,16 +2,18 @@
 set -euo pipefail
 
 uso() {
-  echo "uso: $0 --owner OWNER [--aprovacoes N]" >&2
+  echo "uso: $0 --owner OWNER [--aprovacoes N] [--tfvars ARQUIVO]" >&2
   exit 2
 }
 
 owner=""
 aprovacoes=1
+tfvars=()
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --owner) owner="${2:-}"; shift 2 ;;
     --aprovacoes) aprovacoes="${2:-}"; shift 2 ;;
+    --tfvars) tfvars=(--saida "${2:-}"); shift 2 ;;
     *) uso ;;
   esac
 done
@@ -26,12 +28,6 @@ declare -A environments=(
 )
 declare -A checks=(
   [xyz-bootstrap]="terraform checkov politicas runner scripts segredos workflows"
-)
-declare -A chave_tfvars=(
-  [xyz-bootstrap]=bootstrap
-  [xyz-landing-zones]=landing_zones
-  [xyz-lz-aplicacao]=lz_aplicacao
-  [xyz-aplicacao]=aplicacao
 )
 ordem=(xyz-bootstrap xyz-landing-zones xyz-lz-aplicacao xyz-aplicacao)
 acoes_permitidas='[
@@ -216,13 +212,4 @@ for repo in "${ordem[@]}"; do
   proteger_main "$repo"
 done
 
-echo
-echo "github_owner = { nome = \"$owner\", id = $(gh api "repos/$owner/xyz-bootstrap" --jq '"\(.id) \(.owner.id)"' | cut -d' ' -f2) }"
-echo
-echo "repositorios = {"
-for repo in "${ordem[@]}"; do
-  id="$(gh api "repos/$owner/$repo" --jq '"\(.id) \(.owner.id)"' | cut -d' ' -f1)"
-  printf '  %-13s = { nome = "%s", id = %s }\n' "${chave_tfvars[$repo]}" "$repo" "$id"
-done
-echo "}"
-
+bash "$(dirname "${BASH_SOURCE[0]}")/gerar-github-tfvars.sh" --owner "$owner" "${tfvars[@]}"
