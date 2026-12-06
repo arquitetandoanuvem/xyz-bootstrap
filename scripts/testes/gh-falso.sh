@@ -11,6 +11,10 @@ if [[ -n "$entrada" ]]; then
   printf '%s\n' "$entrada" | jq -c . | sed 's/^/  json: /' >> "$registro"
 fi
 
+if [[ -n "${GH_FALSO_SEM_REPO:-}" && "$*" == "api repos/"*"/${GH_FALSO_SEM_REPO} --jq "* ]]; then
+  exit 1
+fi
+
 case "$*" in
   "repo view "*) exit 1 ;;
   "api user --jq .id") echo 999 ;;

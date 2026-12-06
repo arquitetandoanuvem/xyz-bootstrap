@@ -162,3 +162,13 @@ test_destruicao_nao_e_avaliada if {
 	apagado := {"address": "azurerm_role_assignment.antigo", "type": "azurerm_role_assignment", "name": "antigo", "change": {"actions": ["delete"], "after": null}}
 	count(deny) == 0 with input as plano(array.concat(base, [apagado]), [])
 }
+
+test_ids_grandes_lidos_como_decimal_passam if {
+	variaveis_grandes := {
+		"github_owner": {"value": {"nome": "empresa-xyz", "id": 364643294.0}},
+		"repositorios": {"value": {"landing_zones": {"nome": "xyz-landing-zones", "id": 1484877487.0}}},
+		"ips_administracao": {"value": []},
+	}
+	m := [mudanca("azurerm_federated_identity_credential", "github", "lz-plan/pull_request", {"subject": "repo:empresa-xyz@364643294/xyz-landing-zones@1484877487:pull_request"})]
+	count(deny) == 0 with input as {"variables": variaveis_grandes, "resource_changes": m}
+}

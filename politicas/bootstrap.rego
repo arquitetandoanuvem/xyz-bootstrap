@@ -45,11 +45,11 @@ mudancas contains m if {
 
 conta_de(m) := split(m.index, "/")[0]
 
-prefixo(repositorio) := sprintf("repo:%s@%d/%s@%d:", [
+prefixo(repositorio) := sprintf("repo:%s@%s/%s@%s:", [
 	input.variables.github_owner.value.nome,
-	input.variables.github_owner.value.id,
+	format_int(input.variables.github_owner.value.id, 10),
 	input.variables.repositorios.value[repositorio].nome,
-	input.variables.repositorios.value[repositorio].id,
+	format_int(input.variables.repositorios.value[repositorio].id, 10),
 ])
 
 atribuicoes_de_conta contains m if {

@@ -13,7 +13,7 @@ executar() {
   export GH_FALSO_REGISTRO="$trabalho/registro.log"
   : > "$GH_FALSO_REGISTRO"
   codigo=0
-  PATH="$trabalho/bin:$PATH" bash "$script" "$@" > "$trabalho/saida.log" 2>&1 || codigo=$?
+  PATH="$trabalho/bin:$PATH" bash "$script" "$@" --tfvars "$trabalho/github.auto.tfvars" > "$trabalho/saida.log" 2>&1 || codigo=$?
 }
 
 afirmar() {
@@ -105,7 +105,7 @@ afirmar "checks_obrigatorios_no_bootstrap" bash -c '
 
 afirmar "tfvars_com_ids" bash -c '
   grep -q "github_owner = { nome = \"empresa-xyz\", id = 1000 }" "$0" &&
-  grep -q "lz_aplicacao  = { nome = \"xyz-lz-aplicacao\", id = 103 }" "$0"' "$trabalho/saida.log"
+  grep -q "lz_aplicacao  = { nome = \"xyz-lz-aplicacao\", id = 103 }" "$0"' "$trabalho/github.auto.tfvars"
 
 afirmar "nenhum_segredo_nem_deploy_key" nao_contem "/keys"
 afirmar "nenhum_runner_no_publico" nao_contem "xyz-aplicacao/actions/runners"
