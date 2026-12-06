@@ -24,6 +24,11 @@ variables {
   }
   github_app               = { app_id = "123", installation_id = "456" }
   github_app_chave_privada = "chave-de-teste"
+  ips_administracao        = []
+  runner_imagem_tag        = null
+  dns_no_hub               = false
+  key_vault_protegido      = false
+  key_vault_geracao        = 1
 }
 
 run "key_vault_privado" {
@@ -33,11 +38,14 @@ run "key_vault_privado" {
     condition = (
       azurerm_key_vault.cicd.public_network_access_enabled == false &&
       azurerm_key_vault.cicd.network_acls[0].default_action == "Deny" &&
-      azurerm_key_vault.cicd.purge_protection_enabled &&
-      azurerm_key_vault.cicd.rbac_authorization_enabled &&
-      azurerm_key_vault.cicd.soft_delete_retention_days == 90
+      azurerm_key_vault.cicd.rbac_authorization_enabled
     )
-    error_message = "Key Vault sem rede pública, com RBAC e proteção contra exclusão."
+    error_message = "Key Vault sem rede pública e com RBAC."
+  }
+
+  assert {
+    condition     = azurerm_key_vault.cicd.purge_protection_enabled == false && azurerm_key_vault.cicd.soft_delete_retention_days == 7
+    error_message = "Durante os testes, sem purge protection e com retenção mínima, para o destroy liberar o nome."
   }
 
   assert {
@@ -63,3 +71,30 @@ run "key_vault_privado" {
     error_message = "A identidade do runner lê só o segredo do App."
   }
 }
+
+run "key_vault_protegido" {
+  command = plan
+
+  variables {
+    key_vault_protegido = true
+  }
+
+  assert {
+    condition     = azurerm_key_vault.cicd.purge_protection_enabled && azurerm_key_vault.cicd.soft_delete_retention_days == 90
+    error_message = "Protegido: purge protection e retenção de 90 dias."
+  }
+}
+
+run "key_vault_nova_geracao" {
+  command = plan
+
+  variables {
+    key_vault_geracao = 2
+  }
+
+  assert {
+    condition     = azurerm_key_vault.cicd.name == "kv-xyz-cicd-brs-${substr(md5("00000000-0000-0000-0000-000000000000"), 0, 6)}02"
+    error_message = "Nova geração do Key Vault com nome novo, para não colidir com um vault em soft delete."
+  }
+}
+

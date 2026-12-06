@@ -11,8 +11,10 @@ repositorios = {
 
 github_app = { app_id = "000000", installation_id = "00000000" }
 
-ips_administracao = []
-
 runner_imagem_tag = null
 
 dns_no_hub = false
+
+key_vault_protegido = false
+
+key_vault_geracao = 1
