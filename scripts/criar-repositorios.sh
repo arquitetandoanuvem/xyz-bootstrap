@@ -36,6 +36,7 @@ declare -A chave_tfvars=(
 ordem=(xyz-bootstrap xyz-landing-zones xyz-lz-aplicacao xyz-aplicacao)
 acoes_permitidas='[
   "azure/login@*",
+  "aquasecurity/setup-trivy@*",
   "aquasecurity/trivy-action@*",
   "bridgecrewio/checkov-action@*",
   "docker/build-push-action@*",

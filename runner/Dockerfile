@@ -12,7 +12,11 @@ RUN apt-get update \
       > /etc/apt/sources.list.d/azure-cli.list \
  && apt-get update \
  && apt-get install -y --no-install-recommends azure-cli \
- && rm -rf /var/lib/apt/lists/*
+ && rm -rf /var/lib/apt/lists/* \
+ && rm -rf /home/runner/externals/node*/lib/node_modules \
+           /home/runner/externals/node*/bin/npm \
+           /home/runner/externals/node*/bin/npx \
+           /home/runner/externals/node*/bin/corepack
 
 COPY --chmod=0755 entrypoint.sh /home/runner/entrypoint-xyz.sh
 
