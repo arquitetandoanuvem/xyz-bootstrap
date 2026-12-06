@@ -24,6 +24,11 @@ variables {
   }
   github_app               = { app_id = "123", installation_id = "456" }
   github_app_chave_privada = "chave-de-teste"
+  ips_administracao        = []
+  runner_imagem_tag        = null
+  dns_no_hub               = false
+  key_vault_protegido      = false
+  key_vault_geracao        = 1
 }
 
 run "grupos_por_perfil" {

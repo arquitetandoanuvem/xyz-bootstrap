@@ -24,6 +24,11 @@ variables {
   }
   github_app               = { app_id = "123", installation_id = "456" }
   github_app_chave_privada = "chave-de-teste"
+  ips_administracao        = []
+  runner_imagem_tag        = null
+  dns_no_hub               = false
+  key_vault_protegido      = false
+  key_vault_geracao        = 1
 }
 
 run "runner_sem_entrada_e_com_saida_fixa" {
@@ -79,11 +84,7 @@ run "dns_provisorio_no_bootstrap" {
   assert {
     condition = alltrue([
       for k, l in azurerm_private_dns_zone_virtual_network_link.cicd :
-<<<<<<< HEAD
       l.private_dns_zone_id == azurerm_private_dns_zone.provisoria[k].id && l.name == "link-xyz-cicd-brs" && l.registration_enabled == false
-=======
-      l.resource_group_name == "rg-xyz-plataforma-bootstrap-brs" && l.name == "link-xyz-cicd-brs" && l.registration_enabled == false
->>>>>>> 3576dde3b4799b48b80cc7bfd0b854521d070317
     ]) && length(azurerm_private_dns_zone_virtual_network_link.cicd) == 3
     error_message = "VNet de CI/CD ligada às zonas provisórias."
   }
@@ -111,11 +112,7 @@ run "dns_no_hub" {
 
   assert {
     condition = alltrue([
-<<<<<<< HEAD
       for k, l in azurerm_private_dns_zone_virtual_network_link.cicd : l.private_dns_zone_id == data.azurerm_private_dns_zone.hub[k].id && l.name == "link-xyz-cicd-brs"
-=======
-      for k, l in azurerm_private_dns_zone_virtual_network_link.cicd : l.resource_group_name == "rg-xyz-lz-rede-brs" && l.name == "link-xyz-cicd-brs"
->>>>>>> 3576dde3b4799b48b80cc7bfd0b854521d070317
     ]) && length(azurerm_private_dns_zone_virtual_network_link.cicd) == 3
     error_message = "VNet de CI/CD ligada às zonas do hub."
   }

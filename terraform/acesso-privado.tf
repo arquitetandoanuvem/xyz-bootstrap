@@ -12,22 +12,12 @@ data "azurerm_private_dns_zone" "hub" {
 }
 
 resource "azurerm_private_dns_zone_virtual_network_link" "cicd" {
-<<<<<<< HEAD
   for_each             = local.zonas_dns
   name                 = "link-xyz-cicd-brs"
   private_dns_zone_id  = local.zona_id[each.key]
   virtual_network_id   = azurerm_virtual_network.cicd.id
   registration_enabled = false
   tags                 = var.tags
-=======
-  for_each              = local.zonas_dns
-  name                  = "link-xyz-cicd-brs"
-  resource_group_name   = var.dns_no_hub ? local.rg_rede_hub : azurerm_resource_group.bootstrap.name
-  private_dns_zone_name = each.value
-  virtual_network_id    = azurerm_virtual_network.cicd.id
-  registration_enabled  = false
-  tags                  = var.tags
->>>>>>> 3576dde3b4799b48b80cc7bfd0b854521d070317
 
   depends_on = [azurerm_private_dns_zone.provisoria]
 }

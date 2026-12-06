@@ -11,7 +11,6 @@ repositorios = {
 
 github_app = { app_id = "000000", installation_id = "00000000" }
 
-<<<<<<< HEAD
 runner_imagem_tag = null
 
 dns_no_hub = false
@@ -19,10 +18,3 @@ dns_no_hub = false
 key_vault_protegido = false
 
 key_vault_geracao = 1
-=======
-ips_administracao = []
-
-runner_imagem_tag = null
-
-dns_no_hub = false
->>>>>>> 3576dde3b4799b48b80cc7bfd0b854521d070317
