@@ -1,0 +1,18 @@
+subscription_id = "00000000-0000-0000-0000-000000000000"
+
+github_owner = { nome = "empresa-xyz", id = 1000 }
+
+repositorios = {
+  bootstrap     = { nome = "xyz-bootstrap", id = 101 }
+  landing_zones = { nome = "xyz-landing-zones", id = 102 }
+  lz_aplicacao  = { nome = "xyz-lz-aplicacao", id = 103 }
+  aplicacao     = { nome = "xyz-aplicacao", id = 104 }
+}
+
+github_app = { app_id = "000000", installation_id = "00000000" }
+
+ips_administracao = []
+
+runner_imagem_tag = null
+
+dns_no_hub = false
