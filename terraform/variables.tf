@@ -119,6 +119,7 @@ variable "tags" {
     error_message = "Tags obrigatórias: LandingZone, CostCenter, Owner, DataClass e Environment."
   }
 }
+<<<<<<< HEAD
 
 variable "key_vault_protegido" {
   type    = bool
@@ -134,3 +135,5 @@ variable "key_vault_geracao" {
     error_message = "Geração entre 1 e 99."
   }
 }
+=======
+>>>>>>> 3576dde3b4799b48b80cc7bfd0b854521d070317

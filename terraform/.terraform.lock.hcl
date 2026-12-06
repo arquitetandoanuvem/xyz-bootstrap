@@ -6,6 +6,7 @@ provider "registry.terraform.io/azure/azapi" {
   constraints = "~> 2.8"
   hashes = [
     "h1:tF2SjvM2Vj+7MTbFXhssLYu1Uc9uK/cVWBYIH8heDqM=",
+<<<<<<< HEAD
     "zh:0a4eee8c9362db6ca19d371eccf38701c8306be761182da87b624294f7e8f867",
     "zh:4df87bee5b8f4cce27461ae26132a599542583cdf035942b42b0259a514ab46e",
     "zh:57dc1f4227f1d0eab630fcf868d6c9a1b4dc4c165608ce5a4d7028a482770547",
@@ -18,6 +19,8 @@ provider "registry.terraform.io/azure/azapi" {
     "zh:a6a1c4a46f4f01e4420a456adefe8bcf3bff3c9d09a8dfeedeea5b94c866dfd8",
     "zh:c64fc4067a8276d4405d9359990e0c45e66dba07433a1f3ab1e6c32f6ef3b048",
     "zh:ee77a881d071b3a0ad8a64f9c1158e3aee9b37e9063de5dd8fa9d238dbe70ba1",
+=======
+>>>>>>> 3576dde3b4799b48b80cc7bfd0b854521d070317
   ]
 }
 
@@ -26,6 +29,7 @@ provider "registry.terraform.io/hashicorp/azuread" {
   constraints = "~> 3.10"
   hashes = [
     "h1:h1Jm3oaq4HPOS+iJ+X7sEDPRZnuMTFsVWWlcP7CLk0Q=",
+<<<<<<< HEAD
     "zh:0305d94e8cdba6c9fa868a0e6b63b59f5e85cd9745915542ac90d0411a1fcb41",
     "zh:0e434655f525cc85a3f7aca969e394553305fee6d9d0ac5b57fba087d86c221f",
     "zh:2b6f0592a5b31aaa4d12328fd902aaee6a03852643002756e7a58f00b0999688",
@@ -37,10 +41,13 @@ provider "registry.terraform.io/hashicorp/azuread" {
     "zh:c6c9ef3caf8981bf69c92ef0403b9a085a6ead84681c024d4b9c967103bcd2e1",
     "zh:e861fd87703d417f6c2c27cc2ef62867b0da13b301df3762f9f298ab8f6bf1aa",
     "zh:f3a02ba7b5c6a300a0bffd19cb73932c6ef33bdcc9fb78d8ff289353c9646941",
+=======
+>>>>>>> 3576dde3b4799b48b80cc7bfd0b854521d070317
   ]
 }
 
 provider "registry.terraform.io/hashicorp/azurerm" {
+<<<<<<< HEAD
   version     = "5.16.0"
   constraints = "~> 5.16"
   hashes = [
@@ -56,5 +63,11 @@ provider "registry.terraform.io/hashicorp/azurerm" {
     "zh:b7ecd73aa1ac210712cfe183ab4eded9ae5f0de6fca4478c599da981e4ad4f18",
     "zh:be29745b6f7a36aebf4c9012d591e4431e5dffe67a194d6193f0f505a5407839",
     "zh:ee6d38cb6b50ff3631cd5418ab054855821790e7f9bfbd7afb6331236a99893b",
+=======
+  version     = "4.81.0"
+  constraints = "~> 4.80"
+  hashes = [
+    "h1:olVprUWhmFTARlydw/r7VIx4fata2gy3zsAWfPGRrhg=",
+>>>>>>> 3576dde3b4799b48b80cc7bfd0b854521d070317
   ]
 }

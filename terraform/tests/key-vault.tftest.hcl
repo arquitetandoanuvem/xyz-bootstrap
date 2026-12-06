@@ -33,6 +33,7 @@ run "key_vault_privado" {
     condition = (
       azurerm_key_vault.cicd.public_network_access_enabled == false &&
       azurerm_key_vault.cicd.network_acls[0].default_action == "Deny" &&
+<<<<<<< HEAD
       azurerm_key_vault.cicd.rbac_authorization_enabled
     )
     error_message = "Key Vault sem rede pública e com RBAC."
@@ -41,6 +42,13 @@ run "key_vault_privado" {
   assert {
     condition     = azurerm_key_vault.cicd.purge_protection_enabled == false && azurerm_key_vault.cicd.soft_delete_retention_days == 7
     error_message = "Durante os testes, sem purge protection e com retenção mínima, para o destroy liberar o nome."
+=======
+      azurerm_key_vault.cicd.purge_protection_enabled &&
+      azurerm_key_vault.cicd.rbac_authorization_enabled &&
+      azurerm_key_vault.cicd.soft_delete_retention_days == 90
+    )
+    error_message = "Key Vault sem rede pública, com RBAC e proteção contra exclusão."
+>>>>>>> 3576dde3b4799b48b80cc7bfd0b854521d070317
   }
 
   assert {
@@ -66,6 +74,7 @@ run "key_vault_privado" {
     error_message = "A identidade do runner lê só o segredo do App."
   }
 }
+<<<<<<< HEAD
 
 run "key_vault_protegido" {
   command = plan
@@ -93,3 +102,5 @@ run "key_vault_nova_geracao" {
   }
 }
 
+=======
+>>>>>>> 3576dde3b4799b48b80cc7bfd0b854521d070317
